@@ -1,0 +1,287 @@
+{
+  "status": "CAPTURED",
+  "checkpoint": "complete",
+  "chrome_closed": true,
+  "shots": [
+    {
+      "id": "catalog",
+      "role": "invitado",
+      "context": "guest",
+      "route": "catalogo",
+      "group": "guest-catalog-cart",
+      "file": "screenshots/catalog.png",
+      "bytes": 135036,
+      "sha256": "e0d9510bfc2d0bf7366cd67de6bad9f0178a90328146847b54c83a9e752ca9f9",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "source": "CDP Page.captureScreenshot",
+      "assertion": "catalog"
+    },
+    {
+      "id": "cart",
+      "role": "invitado",
+      "context": "guest",
+      "route": "carrito",
+      "group": "guest-catalog-cart",
+      "file": "screenshots/cart.png",
+      "bytes": 85110,
+      "sha256": "b98dda686ae5dec1ad5e66fd7738bd29bb961b6d0c0473ab352de153fa877b01",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "source": "CDP Page.captureScreenshot",
+      "assertion": "cart"
+    },
+    {
+      "id": "checkout-validation",
+      "role": "invitado",
+      "context": "guest",
+      "route": "checkout",
+      "group": "checkout-payment",
+      "file": "screenshots/checkout-validation.png",
+      "bytes": 116216,
+      "sha256": "e9e5fd9d3a615f35676e85aa9a1f09436b3133d66a4fae07c201b11940857af4",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "source": "CDP Page.captureScreenshot",
+      "assertion": "checkout-validation"
+    },
+    {
+      "id": "checkout",
+      "role": "invitado",
+      "context": "guest",
+      "route": "checkout",
+      "group": "checkout-payment",
+      "file": "screenshots/checkout.png",
+      "bytes": 107042,
+      "sha256": "37ac9a22b0e3a69f0d4d80f47150a2b53870b5506265241dcb1089380b14d322",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "source": "CDP Page.captureScreenshot",
+      "assertion": "checkout"
+    },
+    {
+      "id": "payment",
+      "role": "invitado",
+      "context": "guest",
+      "route": "pago",
+      "group": "checkout-payment",
+      "file": "screenshots/payment.png",
+      "bytes": 112937,
+      "sha256": "e3d600c1c494b1f70eb156beb2b237a5fe2c623a4b2e889981b8b9b3c618d162",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "source": "CDP Page.captureScreenshot",
+      "assertion": "payment"
+    },
+    {
+      "id": "confirmation",
+      "role": "invitado",
+      "context": "guest",
+      "route": "confirmacion-ficticia",
+      "group": "confirmation-private-order",
+      "file": "screenshots/confirmation.png",
+      "bytes": 103551,
+      "sha256": "b40cebe0802b12ab229af4ed27f35cd0d756f34981cd79dd2aac09f188d395fd",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "source": "CDP Page.captureScreenshot",
+      "assertion": "confirmation"
+    },
+    {
+      "id": "private-order",
+      "role": "invitado",
+      "context": "guest",
+      "route": "confirmacion-ficticia-recargada",
+      "group": "confirmation-private-order",
+      "file": "screenshots/private-order.png",
+      "bytes": 103551,
+      "sha256": "b40cebe0802b12ab229af4ed27f35cd0d756f34981cd79dd2aac09f188d395fd",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "source": "CDP Page.captureScreenshot",
+      "assertion": "private-order"
+    },
+    {
+      "id": "client-before",
+      "role": "cliente",
+      "context": "client",
+      "route": "login-autenticado",
+      "group": "client-reload-logout",
+      "file": "screenshots/client-before.png",
+      "bytes": 51044,
+      "sha256": "d9373c14ebab99e0fa157bd7fd539d41f5e6f5f6bf800d936c395483851a9f58",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "source": "CDP Page.captureScreenshot",
+      "assertion": "client-before"
+    },
+    {
+      "id": "client-reload",
+      "role": "cliente",
+      "context": "client",
+      "route": "login-autenticado-recargado",
+      "group": "client-reload-logout",
+      "file": "screenshots/client-reload.png",
+      "bytes": 51044,
+      "sha256": "d9373c14ebab99e0fa157bd7fd539d41f5e6f5f6bf800d936c395483851a9f58",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "source": "CDP Page.captureScreenshot",
+      "assertion": "client-reload"
+    },
+    {
+      "id": "client-denied",
+      "role": "cliente",
+      "context": "client",
+      "route": "panel-denegado",
+      "group": "client-reload-logout",
+      "file": "screenshots/client-denied.png",
+      "bytes": 46771,
+      "sha256": "7c92fd4af3609edaf78fbb41faa3d21112034d37f4db695450cd60cfe3dd7bcc",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "source": "CDP Page.captureScreenshot",
+      "assertion": "client-denied"
+    },
+    {
+      "id": "client-logout",
+      "role": "cliente",
+      "context": "client",
+      "route": "login-sin-sesion",
+      "group": "client-reload-logout",
+      "file": "screenshots/client-logout.png",
+      "bytes": 56691,
+      "sha256": "96b36f61e080b9721f322888481b9af51bb7f742c7f23cfc65cd4cb77bd04775",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "source": "CDP Page.captureScreenshot",
+      "assertion": "client-logout"
+    },
+    {
+      "id": "seller-products",
+      "role": "vendedor",
+      "context": "seller",
+      "route": "panel-detalle-producto",
+      "group": "seller-admin",
+      "file": "screenshots/seller-products.png",
+      "bytes": 129082,
+      "sha256": "140244cc3d47810ab7035c70027b26ad4b2c9647bfb9774be1c6bb04178e1a26",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "source": "CDP Page.captureScreenshot",
+      "assertion": "seller-products"
+    },
+    {
+      "id": "seller-orders",
+      "role": "vendedor",
+      "context": "seller",
+      "route": "ordenes",
+      "group": "seller-admin",
+      "file": "screenshots/seller-orders.png",
+      "bytes": 48718,
+      "sha256": "dea708a465a7633122764f9ee24f863259a6c4adc15193dbed04eaaeb2bbb876",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "source": "CDP Page.captureScreenshot",
+      "assertion": "seller-orders"
+    },
+    {
+      "id": "seller-order",
+      "role": "vendedor",
+      "context": "seller",
+      "route": "detalle-orden-ficticia",
+      "group": "seller-admin",
+      "file": "screenshots/seller-order.png",
+      "bytes": 102961,
+      "sha256": "8f1fbbe8af5172821e8d8d6b386f74094b97dad0a63e718a02921d064b93e71f",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "source": "CDP Page.captureScreenshot",
+      "assertion": "seller-order"
+    },
+    {
+      "id": "seller-denied",
+      "role": "vendedor",
+      "context": "seller",
+      "route": "carrito-denegado",
+      "group": "seller-admin",
+      "file": "screenshots/seller-denied.png",
+      "bytes": 35110,
+      "sha256": "edc3d78efab975b98ccfdd6c7eff4b87df9bfd423752164f116be6e2c4840fd2",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "source": "CDP Page.captureScreenshot",
+      "assertion": "seller-denied"
+    },
+    {
+      "id": "admin-options",
+      "role": "administrador",
+      "context": "admin",
+      "route": "panel-productos",
+      "group": "seller-admin",
+      "file": "screenshots/admin-options.png",
+      "bytes": 146273,
+      "sha256": "17c39c3e21f7894d5c806c4eadfdc46fb1e938f759c4e91adff1622eefff17ac",
+      "viewport": {
+        "width": 1440,
+        "height": 1000,
+        "deviceScaleFactor": 1
+      },
+      "source": "CDP Page.captureScreenshot",
+      "assertion": "admin-options"
+    }
+  ],
+  "candidate": ".ev3-construccion-actual/attempt-0d366c2c9e194db39b89f917dadf35da",
+  "provenance": "evidence.json pins/source_proof; same pins do NOT transfer acceptance",
+  "viewport": {
+    "width": 1440,
+    "height": 1000,
+    "deviceScaleFactor": 1
+  },
+  "purpose": "manual screenshots; no E2E claim"
+}
