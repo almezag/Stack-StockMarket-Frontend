@@ -84,7 +84,7 @@ function PanelDeSesion() {
     {error && <p role="alert">{error}</p>}
     {catalogo.errorProductos && <p role="alert">{catalogo.errorProductos}</p>}
     {!catalogo.listo ? <p role="status">Cargando catálogo…</p> : !catalogo.catalogoCargado ? null : <>
-      {!soloLectura && seccion === 'resumen' && (cuentas.usuariosListos
+      {cuentas.usuarioActual?.rol === 'administrador' && seccion === 'resumen' && (cuentas.usuariosListos
         ? <ResumenAdministracion productos={catalogo.productos} usuarios={cuentas.usuarios} />
         : <p role="status">Cargando directorio…</p>)}
       {seccion === 'productos' && <section aria-labelledby="titulo-gestion-productos">

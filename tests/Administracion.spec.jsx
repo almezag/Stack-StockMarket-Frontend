@@ -1,11 +1,12 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { useContext } from 'react';
+import { Chart } from 'chart.js';
 import { MemoryRouter } from 'react-router-dom';
 import Aplicacion from '../src/Aplicacion.jsx';
 import { ProveedorApi } from '../src/contexts/ContextoApi.jsx';
 import { ContextoUsuarios, ProveedorUsuarios } from '../src/contexts/ContextoUsuarios.jsx';
 import { ContextoProductos, ProveedorProductos } from '../src/contexts/ContextoProductos.jsx';
-import { crearApiPruebas, cuentasPrueba, idProductoPrueba } from './apoyoApi.js';
+import { crearApiPruebas, cuentasPrueba, idProductoPrueba, productosPrueba } from './apoyoApi.js';
 
 let api;
 let cuentas;
@@ -70,6 +71,8 @@ describe('Administración integrada con HTTP simulado', function () {
     api = crearApiPruebas({ usuarioInicial: cuentasPrueba.cliente }); mostrar('/panel-administracion');
     await screen.findByText('Necesitas una sesión de administrador para acceder al panel.'); expect(screen.getByText('Hola, Cliente Demo')).toBeTruthy();
     expect(api.solicitudes.filter(s => s.ruta.endsWith('/salir'))).toEqual([]);
+    expect(document.querySelector('canvas')).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Resumen de administración' })).toBeNull();
   });
   ['desconocido', 'eliminado', 'rol-invalido'].forEach(motivo => {
     it(`no concede administración por una sesión local ${motivo}`, async function () {
@@ -80,10 +83,42 @@ describe('Administración integrada con HTTP simulado', function () {
       expect(api.solicitudes.filter(s => s.ruta === '/api/usuarios/usuarios')).toEqual([]);
     });
   });
+  it('representa conteos y stock real por categoría conservando la tabla', async function () {
+    const datos = productosPrueba.slice(0, 3).map((producto, indice) => ({
+      ...producto, categoria: indice < 2 ? 'Abarrotes' : 'Lácteos', stockDisponible: [7, 3, 0][indice]
+    }));
+    api = crearApiPruebas({ usuarioInicial: cuentasPrueba.administrador, productos: datos });
+    mostrar('/panel-administracion'); await screen.findByText('Productos: 3');
+    const distribucion = screen.getByRole('img', { name: 'Productos por categoría' });
+    const stock = screen.getByRole('img', { name: 'Stock disponible por categoría' });
+    expect(distribucion.tagName).toBe('CANVAS'); expect(stock.tagName).toBe('CANVAS');
+    const dona = Chart.getChart(distribucion);
+    const barras = Chart.getChart(stock);
+    expect(dona.config.type).toBe('doughnut'); expect(barras.config.type).toBe('bar');
+    expect(dona.data.labels).toEqual(['Abarrotes', 'Lácteos']);
+    expect(dona.data.datasets[0].data).toEqual([2, 1]);
+    expect(barras.data.labels).toEqual(dona.data.labels);
+    expect(barras.data.datasets[0].data).toEqual([10, 0]);
+    expect(dona.options.animation).toBeFalse(); expect(barras.options.animation).toBeFalse();
+    const tabla = screen.getByRole('table', { name: 'Distribución por categoría' });
+    expect(within(tabla).getByRole('row', { name: 'Abarrotes 2 67% 10' })).toBeTruthy();
+    expect(within(tabla).getByRole('row', { name: 'Lácteos 1 33% 0' })).toBeTruthy();
+  });
+  it('mantiene consulta de vendedor sin resumen ni gráficos', async function () {
+    api = crearApiPruebas({ usuarioInicial: cuentasPrueba.vendedor });
+    mostrar('/panel-administracion'); await screen.findByRole('heading', { name: 'Consulta de productos' });
+    expect(screen.queryByRole('heading', { name: 'Resumen de administración' })).toBeNull();
+    expect(document.querySelector('canvas')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Nuevo producto' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Resumen', exact: true })).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Editar / })).toBeNull();
+  });
   it('muestra resumen remoto vacío sin NaN ni reposición local', async function () {
     api = crearApiPruebas({ usuarioInicial: cuentasPrueba.administrador, productos: [] }); mostrar('/panel-administracion');
     await screen.findByText('Productos: 0'); await screen.findByText('Usuarios: 2');
     expect(screen.getByText('No hay productos para distribuir por categoría.')).toBeTruthy(); expect(screen.queryByText(/NaN/)).toBeNull();
+    expect(document.querySelector('canvas')).toBeNull();
+    expect(screen.getByRole('table', { name: 'Distribución por categoría' })).toBeTruthy();
     productos(); expect(screen.getByText('No hay productos registrados.')).toBeTruthy();
   });
   it('ingresa, muestra conteos y restaura sesión por cookie al recargar', async function () {

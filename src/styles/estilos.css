@@ -70,6 +70,12 @@ textarea:focus-visible {
   overflow-wrap: anywhere;
 }
 
+.grafico-inventario {
+  position: relative;
+  height: clamp(18rem, 45vw, 24rem);
+  min-width: 0;
+}
+
 @media (max-width: 575px) {
   .navbar .container {
     justify-content: flex-start;
